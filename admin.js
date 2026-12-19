@@ -741,11 +741,6 @@ function renderAdminOrders() {
     `;
 
     card.appendChild(stageTrack(stage));
-    pStateFilterSelect.addEventListener("change", function () {
-      pStateFilter = pStateFilterSelect.value;
-      renderAdminProducts();
-    });
-
 
     if (stage !== "COMPLETED") {
       const nextStage = STAGES[STAGES.indexOf(stage) + 1];
@@ -1245,8 +1240,8 @@ pCatFilter.addEventListener("change", function () {
   renderAdminProducts();
 });
 
-pStateFilter.addEventListener("change", function () {
-  pStateFilter = pStateFilter.value;
+pStateFilterSelect.addEventListener("change", function () {
+  pStateFilter = pStateFilterSelect.value;
   renderAdminProducts();
 });
 
