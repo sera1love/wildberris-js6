@@ -167,7 +167,7 @@ const pfPrice = document.querySelector("#pfPrice");
 const pfError = document.querySelector("#pfError");
 const pSearch = document.querySelector("#pSearch");
 const pCatFilter = document.querySelector("#pCatFilter");
-const pStateFilter = document.querySelector("#pStateFilter");
+const pStateFilterSelect = document.querySelector("#pStateFilter");
 const pSortSelect = document.querySelector("#pSort");
 const categoriesList = document.querySelector("#categoriesList");
 const categoriesCount = document.querySelector("#categoriesCount");
@@ -741,6 +741,11 @@ function renderAdminOrders() {
     `;
 
     card.appendChild(stageTrack(stage));
+    pStateFilterSelect.addEventListener("change", function () {
+      pStateFilter = pStateFilterSelect.value;
+      renderAdminProducts();
+    });
+
 
     if (stage !== "COMPLETED") {
       const nextStage = STAGES[STAGES.indexOf(stage) + 1];
